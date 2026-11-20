@@ -1,0 +1,50 @@
+# CortexOnyx landing page — compose service to ADD to the VPS stack at deploy time
+# Prepared 19 Nov 2026. NOT deployed. Nothing in this file touches the existing services.
+#
+# DEPLOY CHECKS before first run:
+# 1. Network name: run `docker network ls` on the VPS and set NETWORKS_NAME below
+#    to the network the existing onyx-nginx container uses, so the front NGINX
+#    can reach this container at http://cortexonyx-web:8080
+# 2. Confirm the pinned image tag in the Dockerfile pulls cleanly.
+# 3. The existing onyx-nginx needs a new server block for cortexonyx.com
+#    proxying to this service (snippet in README.md). That edit is part of the
+#    planned deploy session and gets Em's explicit go on the day.
+
+services:
+  cortexonyx-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cortexonyx-web:1.0.0
+    container_name: onyx-cortexonyx
+    restart: unless-stopped
+
+    # Hardening
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+      - /var/run
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    user: "101:101"
+
+    # Small page, small appetite
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+
+    # No public ports. Reachable only from the stack network (the front NGINX).
+    expose:
+      - "8080"
+    networks:
+      - onyx
+
+networks:
+  onyx:
+    external: true
+    # Set at deploy, 19 Nov 2026: the network the existing onyx-nginx container uses,
+    # confirmed with docker network ls and docker inspect on the VPS.
+    name: logique-onyx_onyx-network

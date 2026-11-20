@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="CortexOnyx Labs installe dans votre entreprise une équipe d’agents intelligents qui répond aux appels et aux messages, suit vos demandes et vos soumissions, puis vous rapporte seulement les décisions qui vous appartiennent." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://cortexonyx.com/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Emilie" />
+    <meta name="creator" content="CortexOnyx Labs" />
+    <link rel="author" href="https://logiqueonyx.com" />
+    <meta name="keywords" content="agents intelligents, automatisation PME, intelligence artificielle Québec, suivi des demandes, réponses aux appels, CortexOnyx Labs, Logique Onyx" />
+    <meta name="theme-color" content="#010403" />
+    <meta property="og:title" content="CortexOnyx Labs · L’entreprise superintelligente" />
+    <meta property="og:description" content="Une équipe d’agents intelligents pour votre entreprise. Chaque client reçoit une réponse. Vous recevez les décisions." />
+    <meta property="og:url" content="https://cortexonyx.com/" />
+    <meta property="og:site_name" content="CortexOnyx Labs" />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:locale:alternate" content="en_CA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://cortexonyx.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CortexOnyx Labs · L’entreprise superintelligente" />
+    <meta name="twitter:description" content="Une équipe d’agents intelligents pour votre entreprise. Chaque client reçoit une réponse. Vous recevez les décisions." />
+    <meta name="twitter:image" content="https://cortexonyx.com/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"CortexOnyx Labs","url":"https://cortexonyx.com/","email":"emilie@cortexonyx.com","slogan":"L’entreprise superintelligente","founder":{"@type":"Person","name":"Emilie Tassé"},"parentOrganization":{"@type":"Organization","name":"Logique Onyx","url":"https://logiqueonyx.com/"},"areaServed":"Québec","inLanguage":["fr-CA","en-CA"]}</script>
+    <title>CortexOnyx Labs · L’entreprise superintelligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #010403;
+        --bg-2: #030a06;
+        --panel: #06120b;
+        --line: rgba(16, 185, 129, 0.22);
+        --line-soft: rgba(16, 185, 129, 0.11);
+        --green: #10b981;
+        --green-bright: #34d399;
+        --green-dim: #059669;
+        --green-deep: #065f46;
+        --mint: #a7f3d0;
+        --ink: #ecfdf5;
+        --body: #b5cec0;
+        --muted: #7d9c8b;
+        --radius: 14px;
+        --font-display: "Michroma", "Manrope", sans-serif;
+        --font-body: "Manrope", system-ui, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--body);
+        font-family: var(--font-body);
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      ::selection { background: rgba(16, 185, 129, 0.32); color: #fff; }
+      a { color: var(--green); }
+      :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+
+      /* Nav */
+      .nav {
+        position: fixed; inset: 0 0 auto 0; z-index: 50;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 18px clamp(20px, 5vw, 56px);
+        background: linear-gradient(to bottom, rgba(1,4,3,0.92), rgba(1,4,3,0));
+      }
+      .wordmark {
+        font-family: var(--font-display);
+        font-size: 15px; letter-spacing: 0.14em;
+        color: var(--ink); text-decoration: none; white-space: nowrap;
+      }
+      .wordmark span { color: var(--green); }
+      .nav-links { display: flex; align-items: center; gap: 30px; }
+      .nav-links a {
+        color: var(--body); text-decoration: none; font-size: 14.5px; font-weight: 600;
+      }
+      .nav-links a:hover { color: var(--green-bright); }
+      .nav-cta {
+        border: 1px solid var(--green); color: var(--green) !important;
+        padding: 8px 18px; border-radius: 999px;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .nav-cta:hover { background: var(--green); color: #02120a !important; }
+      .nav-right { display: flex; align-items: center; gap: 18px; }
+      .lang-switch {
+        display: inline-flex; align-items: center;
+        border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 999px;
+        overflow: hidden; background: rgba(1,4,3,0.72);
+      }
+      .lang-btn {
+        appearance: none; border: 0; background: transparent; cursor: pointer;
+        color: var(--body); font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
+        letter-spacing: 0.08em; padding: 8px 13px; line-height: 1;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .lang-btn:hover { color: var(--green-bright); }
+      .lang-btn[aria-pressed="true"] { background: var(--green); color: #02120a; }
+      .lang-btn[aria-pressed="true"]:hover { color: #02120a; }
+      @media (max-width: 860px) {
+        .nav-links a:not(.nav-cta) { display: none; }
+        .nav-links { gap: 14px; }
+        .nav-right { gap: 12px; }
+      }
+      @media (max-width: 520px) {
+        .nav-cta { display: none !important; }
+        .wordmark { font-size: 12.5px; }
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center;
+        padding: 130px 20px 90px;
+        overflow: hidden;
+      }
+      #brain-canvas {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        display: block;
+      }
+      .hero-glow {
+        position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse 62% 46% at 50% 42%, rgba(6, 95, 70, 0.38), rgba(16, 185, 129, 0.07) 55%, transparent 75%);
+      }
+      .hero-vignette {
+        position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(to bottom, rgba(1,4,3,0.25), transparent 22%, transparent 68%, var(--bg) 98%);
+      }
+      .hero-content { position: relative; z-index: 2; max-width: 880px; }
+      .hero-eyebrow {
+        font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.32em;
+        color: var(--green); text-transform: uppercase; margin: 0 0 22px;
+      }
+      h1 {
+        font-family: var(--font-display);
+        font-size: clamp(25px, 4.4vw, 42px);
+        line-height: 1.35; letter-spacing: 0.01em;
+        color: var(--ink); margin: 0 0 26px; font-weight: 400;
+      }
+      h1 .accent { color: var(--green); text-shadow: 0 0 26px rgba(16, 185, 129, 0.55); }
+      .hero-sub {
+        font-size: clamp(17px, 2.2vw, 20.5px); line-height: 1.65;
+        color: var(--body); max-width: 680px; margin: 0 auto 26px;
+      }
+      .hero-intro {
+        font-size: 16.5px; line-height: 1.65;
+        color: var(--muted); max-width: 620px; margin: 0 auto 38px;
+      }
+      .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+      .btn {
+        display: inline-block; text-decoration: none; font-weight: 700; font-size: 16px;
+        padding: 15px 32px; border-radius: 999px;
+        transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .btn-primary {
+        background: var(--green); color: #02120a; border: none; cursor: pointer;
+        font-family: var(--font-body);
+        box-shadow: 0 0 30px rgba(16, 185, 129, 0.35);
+      }
+      .btn-primary:hover { background: var(--green-bright); box-shadow: 0 0 42px rgba(16, 185, 129, 0.5); }
+      .btn-ghost { border: 1px solid rgba(16, 185, 129, 0.45); color: var(--green-bright); background: rgba(16, 185, 129, 0.04); }
+      .btn-ghost:hover { background: rgba(16, 185, 129, 0.12); }
+      .scroll-hint {
+        position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+        z-index: 2; color: var(--green-deep); font-size: 22px; line-height: 1;
+        animation: drift 2.6s ease-in-out infinite; text-decoration: none;
+      }
+      @keyframes drift { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
+
+      /* Sections */
+      section { padding: clamp(72px, 10vw, 120px) clamp(20px, 5vw, 56px); }
+      .wrap { max-width: 1120px; margin: 0 auto; }
+      h2 {
+        font-family: var(--font-display); font-weight: 400;
+        font-size: clamp(23px, 3.6vw, 34px); line-height: 1.35;
+        color: var(--ink); margin: 0 0 18px;
+      }
+      .lede { font-size: 18.5px; max-width: 680px; margin: 0 0 52px; }
+      .statement {
+        font-size: clamp(21px, 3vw, 27px); line-height: 1.45;
+        color: var(--ink); font-weight: 700;
+        max-width: 680px; margin: 0 0 14px;
+      }
+      .alt-bg { background: var(--bg-2); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+
+      /* Agents: editorial numbered rows */
+      .services { display: grid; gap: 0; border-top: 1px solid var(--line-soft); }
+      .service {
+        display: grid; grid-template-columns: 110px 1fr 1.2fr; gap: 28px;
+        padding: 40px 8px; border-bottom: 1px solid var(--line-soft);
+        align-items: start;
+      }
+      .service-num {
+        font-family: var(--font-mono); font-size: 15px; color: var(--green);
+        border: 1px solid var(--line); border-radius: 999px;
+        width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+        box-shadow: inset 0 0 18px rgba(16, 185, 129, 0.10);
+      }
+      .service h3 { font-size: 21px; color: var(--ink); margin: 10px 0 0; font-weight: 800; line-height: 1.35; }
+      .service p { margin: 6px 0 0; }
+      @media (max-width: 760px) {
+        .service { grid-template-columns: 52px 1fr; }
+        .service p { grid-column: 2; }
+      }
+
+      /* Examples and trust items */
+      .owned-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 48px; }
+      .owned-item { display: flex; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line-soft); }
+      .owned-item .dot {
+        flex: none; width: 9px; height: 9px; border-radius: 50%; margin-top: 10px;
+        background: var(--green); box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+      }
+      .owned-item h3 { color: var(--ink); font-size: 18px; margin: 0 0 5px; font-weight: 800; }
+      .owned-item p { margin: 0; font-size: 16px; }
+      .owned-item p strong { color: var(--ink); font-weight: 800; }
+      @media (max-width: 760px) { .owned-grid { grid-template-columns: 1fr; } }
+
+      .light-note {
+        margin-top: 54px; border: 1px solid var(--line-soft); border-radius: var(--radius);
+        padding: 26px 30px; background: var(--panel);
+      }
+      .light-note p { margin: 0; font-size: 17px; color: var(--body); }
+
+      /* Open house */
+      .openhouse-body { max-width: 720px; font-size: 17.5px; margin: 0 0 18px; }
+      .openhouse-line {
+        font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.06em;
+        color: var(--green-bright); margin: 28px 0 30px;
+      }
+
+      /* Steps */
+      .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+      .step {
+        background: var(--panel); border: 1px solid var(--line-soft);
+        border-radius: var(--radius); padding: 30px 28px;
+      }
+      .step .step-tag {
+        font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.22em;
+        color: var(--green); text-transform: uppercase; display: block; margin-bottom: 14px;
+      }
+      .step h3 { color: var(--ink); font-size: 19px; margin: 0 0 10px; font-weight: 800; }
+      .step p { margin: 0; font-size: 16px; }
+      @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+      /* Contact */
+      .contact { text-align: center; }
+      .contact-form {
+        max-width: 640px; margin: 46px auto 0; text-align: left;
+        display: grid; gap: 20px;
+      }
+      .field label {
+        display: block; font-family: var(--font-mono); font-size: 13px;
+        letter-spacing: 0.18em; text-transform: uppercase;
+        color: var(--green); margin-bottom: 8px;
+      }
+      .field input, .field textarea {
+        width: 100%; background: var(--panel);
+        border: 1px solid var(--line); border-radius: 10px;
+        color: var(--ink); font-family: var(--font-body); font-size: 16.5px;
+        padding: 14px 16px;
+      }
+      .field textarea { resize: vertical; }
+      .field input:focus, .field textarea:focus { border-color: var(--green); outline: none; }
+      .contact-form .btn { justify-self: center; margin-top: 6px; }
+      .contact-mail {
+        display: inline-block; margin-top: 40px; font-family: var(--font-mono);
+        font-size: clamp(17px, 3vw, 24px); letter-spacing: 0.02em;
+        color: var(--green); text-decoration: none;
+        border-bottom: 1px solid rgba(16, 185, 129, 0.4); padding-bottom: 6px;
+        text-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
+        transition: border-color 0.2s ease;
+        word-break: break-all;
+      }
+      .contact-mail:hover { border-color: var(--green); color: var(--green-bright); }
+
+      footer {
+        border-top: 1px solid var(--line-soft);
+        padding: 34px clamp(20px, 5vw, 56px) 44px;
+        display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        font-size: 14.5px; color: var(--muted);
+      }
+      footer .secure-line {
+        width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+        color: var(--muted); font-size: 13.5px; margin-bottom: 6px;
+      }
+      footer .secure-line svg { color: var(--green); flex: none; }
+      footer .f-brand { color: var(--body); font-weight: 700; }
+      footer a { color: var(--muted); text-decoration: none; }
+      footer a:hover { color: var(--green-bright); }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .scroll-hint { animation: none; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav" aria-label="Navigation principale" id="main-nav">
+      <a class="wordmark" href="#top">CORTEX<span>ONYX</span> LABS</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#agents" data-i18n="navAgents">Votre équipe d’agents</a>
+          <a href="#plateforme" data-i18n="navPlatform">La plateforme</a>
+          <a href="#confiance" data-i18n="navTrust">Confiance</a>
+          <a href="#commence" data-i18n="navStart">Comment ça commence</a>
+          <a href="#portes" data-i18n="navOpen">Portes ouvertes</a>
+          <a class="nav-cta" href="#contact">Contact</a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" id="lang-fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" id="lang-en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <canvas id="brain-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow" data-i18n="heroEyebrow">L’entreprise superintelligente</p>
+        <h1 data-i18n="heroTitle">Une équipe d’agents intelligents pour votre entreprise</h1>
+        <p class="hero-sub" data-i18n="heroSub">CortexOnyx Labs installe dans votre entreprise une équipe d’agents intelligents qui répond aux appels et aux messages, suit vos demandes et vos soumissions, puis vous rapporte seulement les décisions qui vous appartiennent. Vous continuez à faire ce que vous faites le mieux. Le reste se fait sans vous.</p>
+        <p class="hero-intro" data-i18n="heroIntro">Je suis Emilie, spécialiste DevSecOps et fondatrice de Logique Onyx. Onze ans en technologies de l’information et en sécurité. Une vraie entreprise québécoise, une vraie personne, joignable directement, avec une réponse en 24 h.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact" data-i18n="ctaStart">Commencer par une conversation</a>
+          <a class="btn btn-ghost" href="#agents" data-i18n="heroGhost">Découvrir votre équipe d’agents</a>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#agents" aria-label="Aller à la section des agents">&#8595;</a>
+    </header>
+
+    <main>
+      <section id="agents">
+        <div class="wrap">
+          <h2 data-i18n="agentsTitle">Votre équipe d’agents</h2>
+          <p class="statement" data-i18n="agentsSting">Un client appelle. Personne ne répond. Il appelle ailleurs.</p>
+          <p class="lede" data-i18n="agentsIntro">Une fois installée, votre équipe travaille tous les jours, et elle vous rapporte ce qui compte.</p>
+          <div class="services">
+            <article class="service">
+              <div class="service-num">01</div>
+              <h3 data-i18n="a1Title">Agent d’accueil</h3>
+              <p data-i18n="a1Text">L’agent d’accueil répond aux appels et aux messages, donne la bonne information, prend les rendez vous et note tout. Un client qui essaie de vous joindre ne se perd jamais.</p>
+            </article>
+            <article class="service">
+              <div class="service-num">02</div>
+              <h3 data-i18n="a2Title">Agent de suivi</h3>
+              <p data-i18n="a2Text">L’agent de suivi relance chaque demande et chaque soumission jusqu’à une réponse claire. Un oui, un non, ou une date pour en reparler. Poliment, avec votre ton, et il sait quand arrêter.</p>
+            </article>
+            <article class="service">
+              <div class="service-num">03</div>
+              <h3 data-i18n="a3Title">Agent d’avis</h3>
+              <p data-i18n="a3Text">L’agent d’avis demande aux clients satisfaits de laisser un avis Google au bon moment. Un client insatisfait vous parle à vous en premier, en privé.</p>
+            </article>
+            <article class="service">
+              <div class="service-num">04</div>
+              <h3 data-i18n="a4Title">Audit continu</h3>
+              <p data-i18n="a4Text">Je surveille votre présence et vos opérations. Quand quelque chose glisse, vous le savez, avec les preuves, et quoi corriger en premier.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="plateforme" class="alt-bg">
+        <div class="wrap">
+          <h2 data-i18n="platformTitle">Une plateforme, ajustée à votre image</h2>
+          <p class="lede" data-i18n="platformLine">La plateforme s’adapte.</p>
+          <div class="owned-grid">
+            <div class="owned-item">
+              <span class="dot" aria-hidden="true"></span>
+              <p data-i18n-html="ex1"><strong>Pour un café :</strong> le signal du jour sur ce qui reste disponible, les appels répondus, les habitués bien servis.</p>
+            </div>
+            <div class="owned-item">
+              <span class="dot" aria-hidden="true"></span>
+              <p data-i18n-html="ex2"><strong>Pour une clinique :</strong> les rendez vous, les rappels, les avis, et un suivi client complet si vous en avez besoin ou si vous le voulez.</p>
+            </div>
+            <div class="owned-item">
+              <span class="dot" aria-hidden="true"></span>
+              <p data-i18n-html="ex3"><strong>Pour un entrepreneur :</strong> les soumissions relancées jusqu’à la réponse, les chantiers suivis, et vos soirées libres à nouveau.</p>
+            </div>
+            <div class="owned-item">
+              <span class="dot" aria-hidden="true"></span>
+              <p data-i18n-html="ex4"><strong>Pour une entreprise de services :</strong> chaque demande reçoit une réponse rapide, les suivis se font seuls, et rien ne dort dans une boîte de courriels.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="confiance">
+        <div class="wrap">
+          <h2 data-i18n="trustTitle">Pourquoi vous pouvez me faire confiance</h2>
+          <div class="owned-grid">
+            <div class="owned-item">
+              <span class="dot" aria-hidden="true"></span>
+              <div>
+                <h3 data-i18n="t1Title">Ma plateforme, aucune location.</h3>
+                <p data-i18n="t1Text">Je ne vous revends pas les outils des autres. La plateforme est construite par moi, et vos données restent les vôtres.</p>
+              </div>
+            </div>
+            <div class="owned-item">
+              <span class="dot" aria-hidden="true"></span>
+              <div>
+                <h3 data-i18n="t2Title">La sécurité dès le départ.</h3>
+                <p data-i18n="t2Text">La protection de vos données et la Loi 25 sont intégrées à la base, parce que la sécurité est mon premier métier.</p>
+              </div>
+            </div>
+            <div class="owned-item">
+              <span class="dot" aria-hidden="true"></span>
+              <div>
+                <h3 data-i18n="t3Title">Je me déplace.</h3>
+                <p data-i18n="t3Text">Je viens dans votre commerce, je m’assois avec vous, pour discuter de vos plus grands défis comme entrepreneur.</p>
+              </div>
+            </div>
+          </div>
+          <div class="light-note">
+            <p data-i18n="t4Text">Vous avez déjà payé pour un outil qui ne servait à rien, ou essayé de tout configurer vous même ? Racontez moi. Je commence toujours par écouter.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="commence" class="alt-bg">
+        <div class="wrap">
+          <h2 data-i18n="startTitle">Comment ça commence</h2>
+          <div class="steps">
+            <article class="step">
+              <span class="step-tag" data-i18n="s1Tag">Étape 1</span>
+              <h3 data-i18n="s1Title">On se parle.</h3>
+              <p data-i18n="s1Text">Je vous pose quelques questions et j’écoute vos plus grands défis.</p>
+            </article>
+            <article class="step">
+              <span class="step-tag" data-i18n="s2Tag">Étape 2</span>
+              <h3 data-i18n="s2Title">Je fais l’audit.</h3>
+              <p data-i18n="s2Text">J’examine votre présence et vos suivis, preuves à l’appui. Je vous montre où les clients se perdent, en chiffres.</p>
+            </article>
+            <article class="step">
+              <span class="step-tag" data-i18n="s3Tag">Étape 3</span>
+              <h3 data-i18n="s3Title">J’installe votre équipe à vous.</h3>
+              <p data-i18n="s3Text">Votre plateforme personnalisée, votre nom, vos données, vos règles.</p>
+            </article>
+            <article class="step">
+              <span class="step-tag" data-i18n="s4Tag">Étape 4</span>
+              <h3 data-i18n="s4Title">Vous recevez les décisions.</h3>
+              <p data-i18n="s4Text">Le travail se fait, et ce qui mérite votre jugement arrive jusqu’à vous, résumé clairement.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="portes">
+        <div class="wrap">
+          <h2 data-i18n="openTitle">Portes ouvertes</h2>
+          <p class="statement" data-i18n="openLead">Avant de décider, venez voir.</p>
+          <p class="openhouse-body" data-i18n="openBody">Je vous ouvre la plateforme en entier. Vous voyez une équipe d’agents répondre à un appel, relancer une soumission, demander un avis, exactement comme elle le ferait chez vous. Vous voyez ce que le propriétaire reçoit : les décisions, résumées clairement. Vous voyez où vivent vos données, et qui y a accès.</p>
+          <p class="openhouse-body" data-i18n="openBody2">Aucune boîte noire. Vous posez vos questions, je réponds en direct, et vous repartez avec une idée claire, que vous signiez ou non.</p>
+          <p class="openhouse-line" data-i18n="openLine">Trente minutes, en appel vidéo, de chez vous.</p>
+          <a class="btn btn-primary" href="#contact" data-i18n="openBtn">Réserver ma visite</a>
+        </div>
+      </section>
+
+      <section id="contact" class="contact alt-bg">
+        <div class="wrap">
+          <h2 data-i18n="closingTitle">Prêt à ne plus perdre de clients en silence ?</h2>
+          <a class="btn btn-primary" href="#contact-form" data-i18n="ctaStart">Commencer par une conversation</a>
+          <form class="contact-form" id="contact-form">
+            <div class="field">
+              <label for="nom" data-i18n="fName">Nom</label>
+              <input id="nom" name="nom" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="courriel" data-i18n="fEmail">Courriel</label>
+              <input id="courriel" name="courriel" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="telephone" data-i18n="fPhone">Téléphone</label>
+              <input id="telephone" name="telephone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="message" data-i18n="fMessage">Message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" data-i18n="fSend">Envoyer</button>
+          </form>
+          <a class="contact-mail" href="mailto:emilie@cortexonyx.com">emilie@cortexonyx.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="secure-line">
+        <svg width="13" height="15" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 13V9a6 6 0 0 1 12 0v4" /><rect x="4" y="13" width="16" height="11" rx="2" /></svg>
+        <span data-i18n="secureLine">Site sécurisé. Connexion chiffrée en tout temps.</span>
+      </div>
+      <span><span class="f-brand">CortexOnyx Labs</span> · <span data-i18n="footerTag">La pratique IA de Logique Onyx</span> · Montréal</span>
+      <span><a href="mailto:emilie@cortexonyx.com">emilie@cortexonyx.com</a> · © 2026 CortexOnyx Labs</span>
+    </footer>
+
+    <script src="three.min.js"></script>
+    <script>
+      (function () {
+        var canvas = document.getElementById("brain-canvas");
+        if (!canvas || typeof THREE === "undefined") return;
+
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var isSmall = Math.min(window.innerWidth, window.innerHeight) < 640;
+
+        var renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        } catch (e) { return; }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        var scene = new THREE.Scene();
+        var camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100);
+        camera.position.set(0, 0.4, 7.4);
+
+        /* Soft round sprite so particles read as glowing nodes, not squares. */
+        function makeSprite() {
+          var c = document.createElement("canvas");
+          c.width = c.height = 64;
+          var ctx = c.getContext("2d");
+          var g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+          g.addColorStop(0, "rgba(255,255,255,1)");
+          g.addColorStop(0.35, "rgba(255,255,255,0.85)");
+          g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 64, 64);
+          var tex = new THREE.CanvasTexture(c);
+          return tex;
+        }
+        var sprite = makeSprite();
+
+        /* Cheap fractal style noise for the folded cortex surface. */
+        function foldNoise(x, y, z) {
+          return (
+            Math.sin(x * 4.1 + y * 2.3) * 0.5 +
+            Math.sin(y * 5.3 + z * 3.1) * 0.35 +
+            Math.sin(z * 6.7 + x * 4.9) * 0.3 +
+            Math.sin((x + y + z) * 9.2) * 0.18
+          );
+        }
+
+        var positions = [];
+        var colors = [];
+        var cCore = new THREE.Color(0x10b981);
+        var cEdge = new THREE.Color(0xa7f3d0);
+        var cDeep = new THREE.Color(0x065f46);
+        var tmp = new THREE.Color();
+
+        function pushPoint(x, y, z, t) {
+          positions.push(x, y, z);
+          tmp.copy(cDeep).lerp(cCore, 0.35 + t * 0.55);
+          if (Math.random() < 0.05) tmp.copy(cEdge);
+          colors.push(tmp.r, tmp.g, tmp.b);
+        }
+
+        /* Two cerebral hemispheres with a tight, subtle centre divide:
+           the inner faces sit close to the midline so the brain reads
+           as one connected form with only a fine fissure between them. */
+        function hemisphere(sign, count) {
+          for (var i = 0; i < count; i++) {
+            var u = Math.random() * Math.PI * 2;
+            var v = Math.acos(2 * Math.random() - 1);
+            var sx = Math.sin(v) * Math.cos(u);
+            var sy = Math.cos(v);
+            var sz = Math.sin(v) * Math.sin(u);
+            var n = foldNoise(sx * 1.4 + sign, sy * 1.4, sz * 1.4);
+            var r = 1 + n * 0.085;
+            var inner = Math.max(0.015, Math.abs(sx));
+            var x = sign * (0.02 + inner * 0.90) * r;
+            var y = sy * 0.92 * r + 0.18;
+            var z = sz * 1.12 * r;
+            pushPoint(x, y, z, Math.abs(n));
+          }
+        }
+
+        /* Cerebellum: small, wide and flat, tucked up tight under the
+           back of the cerebrum so its top overlaps the cerebrum and it
+           reads as part of the same organ, never a separate round ball. */
+        function cerebellum(count) {
+          for (var i = 0; i < count; i++) {
+            var u = Math.random() * Math.PI * 2;
+            var v = Math.acos(2 * Math.random() - 1);
+            var sx = Math.sin(v) * Math.cos(u);
+            var sy = Math.cos(v);
+            var sz = Math.sin(v) * Math.sin(u);
+            var stripe = 1 + Math.sin(sy * 30) * 0.02;
+            pushPoint(sx * 0.56 * stripe, sy * 0.19 * stripe - 0.58, sz * 0.30 * stripe - 0.68, 0.3);
+          }
+        }
+
+        /* Brain stem: a short tapering column starting inside the
+           cerebrum so it joins the form with no visible gap. */
+        function stem(count) {
+          for (var i = 0; i < count; i++) {
+            var t = Math.random();
+            var a = Math.random() * Math.PI * 2;
+            var rad = 0.12 * (1 - t * 0.3);
+            pushPoint(Math.cos(a) * rad, -0.52 - t * 0.42, -0.30 + Math.sin(a) * rad * 0.8, 0.2);
+          }
+        }
+
+        var total = isSmall ? 5200 : 9800;
+        hemisphere(1, Math.floor(total * 0.43));
+        hemisphere(-1, Math.floor(total * 0.43));
+        cerebellum(Math.floor(total * 0.09));
+        stem(Math.floor(total * 0.05));
+
+        var geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+        geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+
+        var mat = new THREE.PointsMaterial({
+          size: isSmall ? 0.055 : 0.045,
+          map: sprite,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.9,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          sizeAttenuation: true
+        });
+
+        var brain = new THREE.Points(geo, mat);
+        brain.rotation.y = -0.5;
+        scene.add(brain);
+
+        /* Sparse ambient dust for depth. */
+        var dustPos = [];
+        for (var d = 0; d < (isSmall ? 120 : 260); d++) {
+          dustPos.push((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 8, (Math.random() - 0.5) * 6 - 1);
+        }
+        var dustGeo = new THREE.BufferGeometry();
+        dustGeo.setAttribute("position", new THREE.Float32BufferAttribute(dustPos, 3));
+        var dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+          size: 0.035, map: sprite, color: 0x047857, transparent: true, opacity: 0.55,
+          depthWrite: false, blending: THREE.AdditiveBlending
+        }));
+        scene.add(dust);
+
+        var hero = canvas.parentElement;
+        var mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+
+        function resize() {
+          var w = hero.clientWidth, h = hero.clientHeight;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          /* Pull back on narrow screens so the brain fits the width. */
+          camera.position.z = w < 640 ? 9.6 : 7.4;
+          camera.updateProjectionMatrix();
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        window.addEventListener("pointermove", function (e) {
+          targetX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+          targetY = (e.clientY / window.innerHeight - 0.5) * 0.3;
+        }, { passive: true });
+
+        var clock = new THREE.Clock();
+        function render() {
+          var t = clock.getElapsedTime();
+          mouseX += (targetX - mouseX) * 0.04;
+          mouseY += (targetY - mouseY) * 0.04;
+          brain.rotation.y = -0.5 + t * 0.16 + mouseX;
+          brain.rotation.x = Math.sin(t * 0.22) * 0.06 + mouseY * 0.6;
+          brain.position.y = Math.sin(t * 0.6) * 0.05 + 0.32;
+          dust.rotation.y = t * 0.012;
+          renderer.render(scene, camera);
+        }
+
+        if (reduceMotion) {
+          brain.position.y = 0.32;
+          renderer.render(scene, camera);
+        } else {
+          (function animate() {
+            requestAnimationFrame(animate);
+            render();
+          })();
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        var I18N = {
+          fr: {
+            navAgents: "Votre équipe d’agents",
+            navPlatform: "La plateforme",
+            navTrust: "Confiance",
+            navStart: "Comment ça commence",
+            navOpen: "Portes ouvertes",
+            heroEyebrow: "L’entreprise superintelligente",
+            heroTitle: "Une équipe d’agents intelligents pour votre entreprise",
+            heroSub: "CortexOnyx Labs installe dans votre entreprise une équipe d’agents intelligents qui répond aux appels et aux messages, suit vos demandes et vos soumissions, puis vous rapporte seulement les décisions qui vous appartiennent. Vous continuez à faire ce que vous faites le mieux. Le reste se fait sans vous.",
+            heroIntro: "Je suis Emilie, spécialiste DevSecOps et fondatrice de Logique Onyx. Onze ans en technologies de l’information et en sécurité. Une vraie entreprise québécoise, une vraie personne, joignable directement, avec une réponse en 24 h.",
+            ctaStart: "Commencer par une conversation",
+            heroGhost: "Découvrir votre équipe d’agents",
+            agentsTitle: "Votre équipe d’agents",
+            agentsSting: "Un client appelle. Personne ne répond. Il appelle ailleurs.",
+            agentsIntro: "Une fois installée, votre équipe travaille tous les jours, et elle vous rapporte ce qui compte.",
+            a1Title: "Agent d’accueil",
+            a1Text: "L’agent d’accueil répond aux appels et aux messages, donne la bonne information, prend les rendez vous et note tout. Un client qui essaie de vous joindre ne se perd jamais.",
+            a2Title: "Agent de suivi",
+            a2Text: "L’agent de suivi relance chaque demande et chaque soumission jusqu’à une réponse claire. Un oui, un non, ou une date pour en reparler. Poliment, avec votre ton, et il sait quand arrêter.",
+            a3Title: "Agent d’avis",
+            a3Text: "L’agent d’avis demande aux clients satisfaits de laisser un avis Google au bon moment. Un client insatisfait vous parle à vous en premier, en privé.",
+            a4Title: "Audit continu",
+            a4Text: "Je surveille votre présence et vos opérations. Quand quelque chose glisse, vous le savez, avec les preuves, et quoi corriger en premier.",
+            platformTitle: "Une plateforme, ajustée à votre image",
+            platformLine: "La plateforme s’adapte.",
+            ex1: "<strong>Pour un café :</strong> le signal du jour sur ce qui reste disponible, les appels répondus, les habitués bien servis.",
+            ex2: "<strong>Pour une clinique :</strong> les rendez vous, les rappels, les avis, et un suivi client complet si vous en avez besoin ou si vous le voulez.",
+            ex3: "<strong>Pour un entrepreneur :</strong> les soumissions relancées jusqu’à la réponse, les chantiers suivis, et vos soirées libres à nouveau.",
+            ex4: "<strong>Pour une entreprise de services :</strong> chaque demande reçoit une réponse rapide, les suivis se font seuls, et rien ne dort dans une boîte de courriels.",
+            trustTitle: "Pourquoi vous pouvez me faire confiance",
+            t1Title: "Ma plateforme, aucune location.",
+            t1Text: "Je ne vous revends pas les outils des autres. La plateforme est construite par moi, et vos données restent les vôtres.",
+            t2Title: "La sécurité dès le départ.",
+            t2Text: "La protection de vos données et la Loi 25 sont intégrées à la base, parce que la sécurité est mon premier métier.",
+            t3Title: "Je me déplace.",
+            t3Text: "Je viens dans votre commerce, je m’assois avec vous, pour discuter de vos plus grands défis comme entrepreneur.",
+            t4Text: "Vous avez déjà payé pour un outil qui ne servait à rien, ou essayé de tout configurer vous même ? Racontez moi. Je commence toujours par écouter.",
+            startTitle: "Comment ça commence",
+            s1Tag: "Étape 1",
+            s1Title: "On se parle.",
+            s1Text: "Je vous pose quelques questions et j’écoute vos plus grands défis.",
+            s2Tag: "Étape 2",
+            s2Title: "Je fais l’audit.",
+            s2Text: "J’examine votre présence et vos suivis, preuves à l’appui. Je vous montre où les clients se perdent, en chiffres.",
+            s3Tag: "Étape 3",
+            s3Title: "J’installe votre équipe à vous.",
+            s3Text: "Votre plateforme personnalisée, votre nom, vos données, vos règles.",
+            s4Tag: "Étape 4",
+            s4Title: "Vous recevez les décisions.",
+            s4Text: "Le travail se fait, et ce qui mérite votre jugement arrive jusqu’à vous, résumé clairement.",
+            openTitle: "Portes ouvertes",
+            openLead: "Avant de décider, venez voir.",
+            openBody: "Je vous ouvre la plateforme en entier. Vous voyez une équipe d’agents répondre à un appel, relancer une soumission, demander un avis, exactement comme elle le ferait chez vous. Vous voyez ce que le propriétaire reçoit : les décisions, résumées clairement. Vous voyez où vivent vos données, et qui y a accès.",
+            openBody2: "Aucune boîte noire. Vous posez vos questions, je réponds en direct, et vous repartez avec une idée claire, que vous signiez ou non.",
+            openLine: "Trente minutes, en appel vidéo, de chez vous.",
+            openBtn: "Réserver ma visite",
+            closingTitle: "Prêt à ne plus perdre de clients en silence ?",
+            fName: "Nom",
+            fEmail: "Courriel",
+            fPhone: "Téléphone",
+            fMessage: "Message",
+            fSend: "Envoyer",
+            footerTag: "La pratique IA de Logique Onyx",
+            secureLine: "Site sécurisé. Connexion chiffrée en tout temps."
+          },
+          en: {
+            navAgents: "Your team of agents",
+            navPlatform: "The platform",
+            navTrust: "Trust",
+            navStart: "How it starts",
+            navOpen: "Open house",
+            heroEyebrow: "The Superintelligent Enterprise",
+            heroTitle: "A team of intelligent agents for your business",
+            heroSub: "CortexOnyx Labs installs a team of intelligent agents inside your business. They answer calls and messages, follow up on your requests and your quotes, and report back only the decisions that belong to you. You keep doing what you do best. The rest gets done without you.",
+            heroIntro: "I am Emilie, DevSecOps specialist and founder of Logique Onyx. Eleven years in information technology and security. A real Quebec business, a real person, reachable directly, with a reply within 24 hours.",
+            ctaStart: "Start with a conversation",
+            heroGhost: "Discover your team of agents",
+            agentsTitle: "Your team of agents",
+            agentsSting: "A customer calls. Nobody answers. They call somewhere else.",
+            agentsIntro: "Once installed, your team works every day, and reports back what matters.",
+            a1Title: "Front desk agent",
+            a1Text: "The front desk agent answers calls and messages, gives the right information, books appointments, and notes everything. A customer trying to reach you never gets lost.",
+            a2Title: "Follow up agent",
+            a2Text: "The follow up agent chases every request and every quote until there is a clear answer. A yes, a no, or a date to talk again. Politely, in your voice, and it knows when to stop.",
+            a3Title: "Review agent",
+            a3Text: "The review agent asks happy customers to leave a Google review at the right moment. An unhappy customer reaches you first, privately.",
+            a4Title: "Ongoing audit",
+            a4Text: "I watch over your presence and your operations. When something slips, you hear about it, with the proof, and what to fix first.",
+            platformTitle: "One platform, shaped to your image",
+            platformLine: "The platform adapts.",
+            ex1: "<strong>For a café:</strong> the daily signal on what is still available, calls answered, regulars well looked after.",
+            ex2: "<strong>For a clinic:</strong> appointments, reminders, reviews, and complete client tracking if you need it or want it.",
+            ex3: "<strong>For a contractor:</strong> quotes chased until the answer, job sites followed, and your evenings free again.",
+            ex4: "<strong>For a services business:</strong> every request gets a fast answer, follow ups happen on their own, and nothing sleeps in an email inbox.",
+            trustTitle: "Why you can trust me",
+            t1Title: "My platform, never rented.",
+            t1Text: "I never resell you the tools of others. The platform is built by me, and your data stays yours.",
+            t2Title: "Security from the start.",
+            t2Text: "Protection of your data and Law 25 are built in at the base, because security is my first trade.",
+            t3Title: "I come to you.",
+            t3Text: "I visit your business, sit down with you, and talk through your biggest challenges as an owner.",
+            t4Text: "Already paid for a tool that did nothing, or tried to set everything up yourself? Tell me. I always start by listening.",
+            startTitle: "How it starts",
+            s1Tag: "Step 1",
+            s1Title: "We talk.",
+            s1Text: "I ask you a few questions and listen to your biggest challenges.",
+            s2Tag: "Step 2",
+            s2Title: "I run the audit.",
+            s2Text: "I examine your presence and your follow ups, with proof in hand. I show you where customers get lost, in numbers.",
+            s3Tag: "Step 3",
+            s3Title: "I install your very own team.",
+            s3Text: "Your personalized platform, your name, your data, your rules.",
+            s4Tag: "Step 4",
+            s4Title: "You receive the decisions.",
+            s4Text: "The work gets done, and whatever deserves your judgment reaches you, clearly summarized.",
+            openTitle: "Open house",
+            openLead: "Before you decide, come and see.",
+            openBody: "I open the platform to you, in full. You watch a team of agents answer a call, chase a quote, ask for a review, exactly as it would at your business. You see what the owner receives: the decisions, clearly summarized. You see where your data lives, and who can access it.",
+            openBody2: "No black box. You ask your questions, I answer live, and you leave with a clear picture, whether you sign or not.",
+            openLine: "Thirty minutes, by video call, from your home.",
+            openBtn: "Book my visit",
+            closingTitle: "Ready to stop losing customers in silence?",
+            fName: "Name",
+            fEmail: "Email",
+            fPhone: "Phone",
+            fMessage: "Message",
+            fSend: "Send",
+            footerTag: "The AI practice of Logique Onyx",
+            secureLine: "Secure site. Encrypted connection at all times."
+          }
+        };
+        var currentLang = "fr";
+        var btnFr = document.getElementById("lang-fr");
+        var btnEn = document.getElementById("lang-en");
+        function setLang(lang) {
+          currentLang = lang;
+          var dict = I18N[lang];
+          document.querySelectorAll("[data-i18n]").forEach(function (el) {
+            var k = el.getAttribute("data-i18n");
+            if (dict[k]) el.textContent = dict[k];
+          });
+          document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+            var k = el.getAttribute("data-i18n-html");
+            if (dict[k]) el.innerHTML = dict[k];
+          });
+          document.documentElement.lang = lang === "en" ? "en" : "fr";
+          document.title = lang === "en" ? "CortexOnyx Labs · The Superintelligent Enterprise" : "CortexOnyx Labs · L’entreprise superintelligente";
+          var nav = document.getElementById("main-nav");
+          if (nav) nav.setAttribute("aria-label", lang === "en" ? "Main navigation" : "Navigation principale");
+          if (btnFr) btnFr.setAttribute("aria-pressed", lang === "fr" ? "true" : "false");
+          if (btnEn) btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        }
+        if (btnFr) btnFr.addEventListener("click", function () { setLang("fr"); });
+        if (btnEn) btnEn.addEventListener("click", function () { setLang("en"); });
+        window.__setLang = setLang;
+        window.__getLang = function () { return currentLang; };
+
+        var form = document.getElementById("contact-form");
+        if (!form) return;
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var nom = document.getElementById("nom").value.trim();
+          var courriel = document.getElementById("courriel").value.trim();
+          var telephone = document.getElementById("telephone").value.trim();
+          var message = document.getElementById("message").value.trim();
+          var isEn = currentLang === "en";
+          var lines = isEn ? [
+            "Name: " + nom,
+            "Email: " + courriel,
+            "Phone: " + telephone,
+            "",
+            "Message:",
+            message
+          ] : [
+            "Nom : " + nom,
+            "Courriel : " + courriel,
+            "Téléphone : " + telephone,
+            "",
+            "Message :",
+            message
+          ];
+          var href = "mailto:emilie@cortexonyx.com"
+            + "?subject=" + encodeURIComponent(isEn ? "Conversation request" : "Demande de conversation")
+            + "&body=" + encodeURIComponent(lines.join("\n"));
+          window.location.href = href;
+        });
+      })();
+    </script>
+  </body>
+</html>
