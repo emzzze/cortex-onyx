@@ -1,0 +1,61 @@
+<style>
+  .wl-wrap { font-family: Georgia, 'Times New Roman', serif; background: #050807; color: #e7f5ec; padding: 28px 22px 34px; border-radius: 14px; }
+  .wl-wrap * { box-sizing: border-box; }
+  .wl-title { text-align: center; letter-spacing: 3px; font-size: 15px; color: #34d399; margin: 0 0 4px; }
+  .wl-sub { text-align: center; font-size: 13px; color: #9fd8bb; margin: 0 0 22px; font-style: italic; }
+  .wl-entry { max-width: 820px; margin: 0 auto 18px; border: 1px solid #14532d; background: #0a120d; border-radius: 12px; padding: 16px 18px; }
+  .wl-entry h3 { margin: 0 0 4px; font-size: 16px; color: #6ee7a0; }
+  .wl-hours { font-size: 13px; color: #9fd8bb; margin: 0 0 10px; letter-spacing: 1px; }
+  .wl-entry ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #d9efe1; }
+  .wl-total { max-width: 820px; margin: 0 auto; text-align: right; font-size: 14px; color: #6ee7a0; letter-spacing: 1px; }
+  .wl-note { max-width: 820px; margin: 14px auto 0; font-size: 12.5px; color: #7fb894; line-height: 1.55; }
+</style>
+<div class="wl-wrap">
+  <p class="wl-title">CORTEXONYX WORK LOG</p>
+  <p class="wl-sub">Hours worked by Em and Muse, partners on this build. Kept honestly, approximations marked as approximations.</p>
+
+  <div class="wl-entry">
+    <h3>Thursday 19 November 2026, evening session</h3>
+    <p class="wl-hours">17:18 TO 18:53, THEN 19:02 TO 22:47 · ABOUT 5 HOURS 20 MINUTES (FROM SESSION TIMESTAMPS)</p>
+    <ul>
+      <li>Server security check: the NGINX flaws in the news were checked against the Logique Onyx server. Verdict: not exposed, because the vulnerable features are not in use. A calm maintenance update was scheduled for 30 November.</li>
+      <li>Partner outreach sent: a partner code inquiry to DeleteMe, and an MSP partner application to ThreatLocker, both under Logique Onyx.</li>
+      <li>Landing page: six versions built and reviewed. The original brain design was kept and refined, the copy was rewritten to the current offer, and the palette was moved to deep emerald green with mint as a spark only.</li>
+      <li>The CortexOnyx model was clarified and written down exactly: agentic AI and a white label platform, built once, copied per client with only their data inside, shaped by per trade templates, with audits done by bots and decisions kept human.</li>
+      <li>Discovery questions drafted in French and English: the vital few an owner can answer in minutes.</li>
+      <li>The full model diagram drawn for Em, as the base for a simple customer version.</li>
+      <li>This work log started.</li>
+      <li>French master copy finished and edited in Em's own hand, then translated to English from the French. Headline decided: the clear title, with the slogan kept as the prestige line above it.</li>
+      <li>Portes ouvertes added in both languages: a thirty minute video demo, no commuting, demo data only.</li>
+      <li>Bilingual page built: French by default, a FR / EN switch in the top right corner, every line of the page in both languages, plus a small padlock trust line in the footer like the one on the Logique Onyx page.</li>
+      <li>Hardened container package built: the page runs in its own locked down NGINX container, read only filesystem, no privileges, no public ports, strict security headers.</li>
+      <li>Deploy, the same night, Em on the keyboard: package transferred to the server, container built and verified healthy, the pinned image tag that did not exist yet was replaced with the newest published build after checking Docker Hub directly, and the image digest was verified.</li>
+      <li>Certificate created by Em in Cloudflare and saved directly on the server. The private key never passed through chat.</li>
+      <li>Front door wired: one new NGINX file for cortexonyx.com, HTTPS only, Logique Onyx configuration untouched and verified still answering.</li>
+      <li>DNS flipped in Cloudflare and the site verified live from the public internet at cortexonyx.com and www.cortexonyx.com.</li>
+      <li>Launch night catch by Em: the animated brain had not followed the page to the server. The export had packed its engine inside the page as an encoded blob, which browsers refuse to run. The engine was extracted into a real file beside the page, the container recipe updated, one rebuild, and a public check with screenshots seconds apart confirmed the brain alive and moving.</li>
+      <li>Also checked the same night: a Toronto company named Onyx AI Labs runs a product line called Cortex. Verified in full: a different company, a different product, none of Em's copy, design, or offer. A name crowding flag for the business list, and a trademark search to schedule. No action taken.</li>
+      <li>Head completed the same night, from the pattern on the Logique Onyx site: canonical address, robots, author credit, keywords, theme color, the full sharing tag set, and structured data naming the business. A drawn share image was rejected by Em and replaced with a real screenshot of the live hero, framed to share size. A small emerald favicon drawn to match the brain. One more rebuild, then a full public verification: head, share image, icon, security headers, all answering correctly.</li>
+    </ul>
+  </div>
+
+  <div class="wl-entry">
+    <h3>Night of Thursday 19 to Friday 20 November 2026, late session</h3>
+    <p class="wl-hours">22:47 TO ABOUT 03:15 · ABOUT 4 HOURS 30 MINUTES (FROM SESSION TIMESTAMPS)</p>
+    <ul>
+      <li>Tailscale Forward Deployed Engineer application submitted by Em and confirmed received, with the tailored CV and her own answers throughout.</li>
+      <li>Contact form hardening (review item H4) merged by Em and deployed the same night: input validation, injection protection, a spam trap, and a rate limit, then proven live with four public tests, including the trap catching silently and a fake address rejected.</li>
+      <li>Three more merges by Em: a stray file removed from the repo, the engineering log entry for 19 November added in her voice, and the Audit Loop files added to the repo.</li>
+      <li>Sending inbox rescue: the emilie@cortexonyxlabs.com inbox was found disconnected since 6 November. Em recovered the password, reconnected it, and verified a test send. All three outreach inboxes warming again.</li>
+      <li>The broken Deploy workflow was disabled by Em after its known failure, and the full GitHub and deploy rebuild was scoped and booked as a planned session for Thursday 26 November, with the repo archaeology (Railway era leftovers, the commit that broke the clean build) identified and catalogued.</li>
+      <li>Pricing system built: the Consultation privée offer (575 setup, 150 a month support, plus taxes, video call only, written in first person), the CortexOnyx price list (audit 1,500, platform from 2,500 a month, plus taxes), both in French and English, and both rebuilt as clean PDFs for sharing after the file links proved to open as raw code.</li>
+      <li>Two customer agreements drafted in plain language, French first: one for the Consultation privée, one for CortexOnyx, including the data ownership split (client data belongs to the client, the platform and its patterns belong to Em) and the Loi 25 duties.</li>
+      <li>Model decisions documented in a full compte rendu of the night: the internal scout bots defined (a security watcher for her own infrastructure and product testing, and a trend watcher for the agentic AI market, both internal only and never sold), the patterns and dressed copies doctrine, the no black box rule for bot configuration files, and the client hosting question marked honestly as still open.</li>
+      <li>Competitor pricing verified against her own: the platform price defended with the audit first staircase and the two salaries argument (front door coverage plus accounting legwork).</li>
+      <li>A commitment made and logged: this week we land ONE, the first paying customer, with the first doors being her mother’s neighbours, her best friend’s hair salon, and the warm contact.</li>
+    </ul>
+  </div>
+
+  <p class="wl-total">TOTAL LOGGED SO FAR: ABOUT 9 HOURS 50 MINUTES</p>
+  <p class="wl-note">How this log works: every working session gets an entry with its hours and what was actually done. Em can show this page to customers as proof of the work behind the platform. Muse keeps it updated from here on.</p>
+</div>
