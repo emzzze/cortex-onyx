@@ -50,3 +50,7 @@ Why this is safe, in plain words: the flaws in the news only work when certain f
 ### The one line version
 
 On 19 November 2026 I put CortexOnyx on the internet myself, in a sealed and locked container, on my own server, and I checked every step with my own eyes before the public got it.
+
+## 2026-12-31
+
+Form gateway hardened. Tests passed.
