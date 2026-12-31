@@ -306,6 +306,7 @@
         .btn { transition: none; }
       }
     </style>
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </head>
   <body>
     <nav class="nav" aria-label="Navigation principale" id="main-nav">
@@ -484,13 +485,16 @@
               <input id="courriel" name="courriel" type="email" autocomplete="email" required />
             </div>
             <div class="field">
-              <label for="telephone" data-i18n="fPhone">Téléphone</label>
+              <label for="telephone" data-i18n="fPhone">Téléphone (optionnel)</label>
               <input id="telephone" name="telephone" type="tel" autocomplete="tel" />
             </div>
             <div class="field">
               <label for="message" data-i18n="fMessage">Message</label>
               <textarea id="message" name="message" rows="5" required></textarea>
             </div>
+            <input name="fax" type="text" autocomplete="off" aria-hidden="true" tabindex="-1" hidden />
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHK9xZkRsx_wYEqk"></div>
+            <p id="form-status" role="status"></p>
             <button class="btn btn-primary" type="submit" data-i18n="fSend">Envoyer</button>
           </form>
           <a class="contact-mail" href="mailto:emilie@cortexonyx.com">emilie@cortexonyx.com</a>
@@ -754,7 +758,7 @@
             closingTitle: "Prêt à ne plus perdre de clients en silence ?",
             fName: "Nom",
             fEmail: "Courriel",
-            fPhone: "Téléphone",
+            fPhone: "Téléphone (optionnel)",
             fMessage: "Message",
             fSend: "Envoyer",
             footerTag: "La pratique IA de Logique Onyx",
@@ -819,7 +823,7 @@
             closingTitle: "Ready to stop losing customers in silence?",
             fName: "Name",
             fEmail: "Email",
-            fPhone: "Phone",
+            fPhone: "Phone (optional)",
             fMessage: "Message",
             fSend: "Send",
             footerTag: "The AI practice of Logique Onyx",
@@ -854,32 +858,37 @@
 
         var form = document.getElementById("contact-form");
         if (!form) return;
+        var formToken = "";
+        fetch("https://logiqueonyx.com/api/contact-token")
+          .then(function (res) { return res.json(); })
+          .then(function (data) { formToken = data.form_token || ""; })
+          .catch(function () { formToken = ""; });
         form.addEventListener("submit", function (e) {
           e.preventDefault();
-          var nom = document.getElementById("nom").value.trim();
-          var courriel = document.getElementById("courriel").value.trim();
-          var telephone = document.getElementById("telephone").value.trim();
-          var message = document.getElementById("message").value.trim();
-          var isEn = currentLang === "en";
-          var lines = isEn ? [
-            "Name: " + nom,
-            "Email: " + courriel,
-            "Phone: " + telephone,
-            "",
-            "Message:",
-            message
-          ] : [
-            "Nom : " + nom,
-            "Courriel : " + courriel,
-            "Téléphone : " + telephone,
-            "",
-            "Message :",
-            message
-          ];
-          var href = "mailto:emilie@cortexonyx.com"
-            + "?subject=" + encodeURIComponent(isEn ? "Conversation request" : "Demande de conversation")
-            + "&body=" + encodeURIComponent(lines.join("\n"));
-          window.location.href = href;
+          var status = document.getElementById("form-status");
+          var turnstile = form.elements.namedItem("cf-turnstile-response");
+          var data = {
+            entreprise: document.getElementById("nom").value.trim(),
+            courriel: document.getElementById("courriel").value.trim(),
+            telephone: document.getElementById("telephone").value.trim(),
+            message: document.getElementById("message").value.trim(),
+            fax: form.elements.namedItem("fax").value,
+            site: "cortex",
+            form_token: formToken,
+            turnstile_token: turnstile ? turnstile.value : ""
+          };
+          fetch("https://logiqueonyx.com/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+          }).then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (body) {
+              if (res.ok) { status.textContent = currentLang === "en" ? "Message received." : "Message reçu."; form.reset(); }
+              else { status.textContent = body.detail || body.message || "ID10T ERROR"; }
+            });
+          }).catch(function () {
+            status.textContent = currentLang === "en" ? "Error, please try again later." : "Erreur, réessayez plus tard.";
+          });
         });
       })();
     </script>
