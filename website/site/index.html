@@ -273,6 +273,20 @@
       }
       .field textarea { resize: vertical; }
       .field input:focus, .field textarea:focus { border-color: var(--green); outline: none; }
+      #form-status {
+        margin: 0; padding: 12px 14px; border-radius: 10px;
+        font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+        letter-spacing: 0.08em; line-height: 1.6; text-transform: uppercase;
+      }
+      #form-status:empty { display: none; }
+      #form-status[data-kind="success"] {
+        color: var(--green-bright); background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+      }
+      #form-status[data-kind="error"] {
+        color: #fca5a5; background: rgba(248, 113, 113, 0.07);
+        border: 1px solid rgba(248, 113, 113, 0.32);
+      }
       .contact-form .btn { justify-self: center; margin-top: 6px; }
       .contact-mail {
         display: inline-block; margin-top: 40px; font-family: var(--font-mono);
@@ -494,7 +508,7 @@
             </div>
             <input name="fax" type="text" autocomplete="off" aria-hidden="true" tabindex="-1" hidden />
             <div class="cf-turnstile" data-sitekey="0x4AAAAAAHK9xZkRsx_wYEqk"></div>
-            <p id="form-status" role="status"></p>
+            <p id="form-status" role="status" aria-live="polite"></p>
             <button class="btn btn-primary" type="submit" data-i18n="fSend">Envoyer</button>
           </form>
           <a class="contact-mail" href="mailto:emilie@cortexonyx.com">emilie@cortexonyx.com</a>
@@ -883,10 +897,11 @@
             body: JSON.stringify(data)
           }).then(function (res) {
             return res.json().catch(function () { return {}; }).then(function (body) {
-              if (res.ok) { status.textContent = currentLang === "en" ? "Message received." : "Message reçu."; form.reset(); }
-              else { status.textContent = body.detail || body.message || "ID10T ERROR"; }
+              if (res.ok) { status.dataset.kind = "success"; status.textContent = currentLang === "en" ? "Message received." : "Message reçu."; form.reset(); }
+              else { status.dataset.kind = "error"; status.textContent = body.detail || body.message || "ID10T ERROR"; }
             });
           }).catch(function () {
+            status.dataset.kind = "error";
             status.textContent = currentLang === "en" ? "Error, please try again later." : "Erreur, réessayez plus tard.";
           });
         });
